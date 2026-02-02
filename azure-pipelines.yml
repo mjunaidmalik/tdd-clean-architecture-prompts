@@ -1,0 +1,23 @@
+trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: NodeTool@1
+    inputs:
+      versionSpec: '22'
+    displayName: 'Install Node.js 22'
+
+  - script: |
+      npm ci
+      npm run build
+    displayName: 'Install & build'
+
+  - task: AzureStaticWebAppDeploy@1
+    inputs:
+      azureSubscription: '$(AZURE_SUBSCRIPTION)'
+      appLocation: '/'
+      outputLocation: 'dist'
+    displayName: 'Deploy to Azure Static Web Apps'

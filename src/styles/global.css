@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base:      #0a0e1a;
+  --bg-card:      #111827;
+  --bg-deep:      #0f172a;
+  --border:       rgba(100,116,139,.18);
+  --txt-primary:  #f1f5f9;
+  --txt-muted:    #64748b;
+  --accent-1:     #6366f1;
+  --accent-2:     #8b5cf6;
+  --accent-3:     #a855f7;
+  --accent-4:     #c026d3;
+  --accent-5:     #d946ef;
+  --accent-6:     #e879f9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: linear-gradient(135deg, var(--bg-base) 0%, var(--bg-card) 40%, var(--bg-deep) 100%);
+  color: var(--txt-primary);
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  min-height: 100vh;
+}
+
+/* thin scrollbar inside prompt bodies */
+.prompt-scroll::-webkit-scrollbar        { width: 6px; }
+.prompt-scroll::-webkit-scrollbar-track  { background: transparent; }
+.prompt-scroll::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 3px; }
